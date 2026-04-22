@@ -1,0 +1,1889 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>StackTech | Websites That Turn Visitors Into Paying Customers — Mombasa</title>
+<meta name="description" content="StackTech builds websites and digital platforms that generate leads, automate operations, and grow revenue for Kenyan businesses. Mombasa-based, remote-ready."/>
+<meta property="og:title" content="StackTech | Digital Platforms That Generate Revenue"/>
+<meta property="og:description" content="We don't just build websites — we build growth machines. Book a free consultation today."/>
+<meta name="theme-color" content="#060608"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<!-- EmailJS for real form submission -->
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<style>
+/* ═══════════════════════════════════════════
+   DESIGN TOKENS
+═══════════════════════════════════════════ */
+:root{
+  --bg:        #060608;
+  --bg2:       #0B0C10;
+  --surface:   #0E0F14;
+  --card:      #13141A;
+  --card2:     #191B23;
+  --border:    #1F2130;
+  --border2:   #2A2D3E;
+
+  --volt:      #C6FF00;
+  --volt-dim:  #9EC900;
+  --volt-glow: rgba(198,255,0,.15);
+  --orange:    #FF6B2B;
+  --cyan:      #00D4FF;
+  --red:       #FF4040;
+
+  --white:     #F2F4FF;
+  --muted:     #6B7280;
+  --muted2:    #8B94A8;
+
+  --head:      'Bricolage Grotesque', sans-serif;
+  --body:      'Plus Jakarta Sans', sans-serif;
+
+  --r:         12px;
+  --r2:        20px;
+  --shadow:    0 0 60px rgba(198,255,0,.12);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{background:var(--bg);color:var(--white);font-family:var(--body);line-height:1.7;overflow-x:hidden}
+::selection{background:var(--volt);color:#000}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+button{font-family:var(--body)}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:3px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--volt-dim);border-radius:99px}
+
+/* SCROLL PROGRESS */
+#progress-bar{
+  position:fixed;top:0;left:0;height:2px;
+  background:var(--volt);z-index:999;
+  width:0%;transition:width .1s linear;
+}
+
+/* GRAIN */
+body::after{
+  content:'';position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.04'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:1000;mix-blend-mode:overlay;
+}
+
+/* ═══════════════════════════════════════════
+   TYPOGRAPHY SCALE
+═══════════════════════════════════════════ */
+.display{font-family:var(--head);font-weight:800;line-height:1.02;letter-spacing:-.04em}
+.heading{font-family:var(--head);font-weight:700;line-height:1.1;letter-spacing:-.025em}
+.label{font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--volt)}
+.muted{color:var(--muted2)}
+
+/* ═══════════════════════════════════════════
+   LAYOUT
+═══════════════════════════════════════════ */
+.container{max-width:1160px;margin:0 auto;padding:0 5%}
+section{padding:7rem 5%}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem}
+
+/* ═══════════════════════════════════════════
+   BUTTONS
+═══════════════════════════════════════════ */
+.btn{display:inline-flex;align-items:center;gap:.6rem;padding:.85rem 1.75rem;border-radius:99px;font-family:var(--head);font-weight:700;font-size:.92rem;cursor:pointer;border:none;transition:all .22s ease;white-space:nowrap}
+.btn-volt{background:var(--volt);color:#000}
+.btn-volt:hover{transform:translateY(-2px);box-shadow:0 10px 35px var(--volt-glow)}
+.btn-ghost{background:transparent;color:var(--white);border:1.5px solid var(--border2)}
+.btn-ghost:hover{border-color:var(--volt);background:rgba(198,255,0,.05)}
+.btn-orange{background:var(--orange);color:#fff}
+.btn-orange:hover{transform:translateY(-2px);box-shadow:0 10px 35px rgba(255,107,43,.25)}
+.btn-sm{padding:.6rem 1.25rem;font-size:.82rem}
+.btn-lg{padding:1.05rem 2.2rem;font-size:1.05rem}
+
+/* ═══════════════════════════════════════════
+   CARDS
+═══════════════════════════════════════════ */
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--r2);transition:border-color .3s,transform .3s}
+.card:hover{border-color:var(--border2)}
+.card-hover:hover{transform:translateY(-5px);border-color:rgba(198,255,0,.3)}
+
+/* CHIP / TAG */
+.chip{display:inline-block;padding:.28rem .8rem;border-radius:99px;font-size:.72rem;font-weight:600;letter-spacing:.04em;background:rgba(198,255,0,.1);color:var(--volt);border:1px solid rgba(198,255,0,.2)}
+.chip-orange{background:rgba(255,107,43,.1);color:var(--orange);border-color:rgba(255,107,43,.2)}
+.chip-cyan{background:rgba(0,212,255,.1);color:var(--cyan);border-color:rgba(0,212,255,.2)}
+.chip-muted{background:rgba(255,255,255,.05);color:var(--muted2);border-color:var(--border)}
+
+/* ═══════════════════════════════════════════
+   NAV
+═══════════════════════════════════════════ */
+#nav{
+  position:fixed;top:0;left:0;right:0;z-index:500;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1.1rem 5%;
+  transition:background .4s,border-color .4s,backdrop-filter .4s;
+  border-bottom:1px solid transparent;
+}
+#nav.solid{background:rgba(6,6,8,.92);border-color:var(--border);backdrop-filter:blur(20px) saturate(180%)}
+.nav-logo{font-family:var(--head);font-weight:800;font-size:1.3rem;letter-spacing:-.03em}
+.nav-logo em{color:var(--volt);font-style:normal}
+.nav-links{display:flex;list-style:none;gap:1.8rem}
+.nav-links a{font-size:.875rem;font-weight:500;color:var(--muted2);transition:color .2s;position:relative}
+.nav-links a:hover{color:var(--white)}
+.nav-links a.active{color:var(--white)}
+.nav-links a.active::after{content:'';position:absolute;bottom:-4px;left:0;right:0;height:1.5px;background:var(--volt);border-radius:1px}
+.nav-actions{display:flex;gap:.75rem;align-items:center}
+.ham{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:6px}
+.ham span{width:22px;height:1.5px;background:var(--white);border-radius:2px;transition:.3s}
+
+/* MOBILE MENU */
+.mob{position:fixed;inset:0;background:var(--bg);z-index:600;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2rem;opacity:0;pointer-events:none;transition:.3s}
+.mob.on{opacity:1;pointer-events:all}
+.mob a{font-family:var(--head);font-size:1.8rem;font-weight:700;color:var(--muted2);transition:color .2s}
+.mob a:hover{color:var(--volt)}
+.mob-x{position:absolute;top:1.5rem;right:5%;background:none;border:none;color:var(--white);font-size:1.6rem;cursor:pointer;font-family:var(--head)}
+
+/* ═══════════════════════════════════════════
+   SOURCE BANNER (UTM-aware)
+═══════════════════════════════════════════ */
+#source-banner{
+  display:none;background:linear-gradient(90deg,rgba(198,255,0,.12),rgba(0,212,255,.08));
+  border-bottom:1px solid rgba(198,255,0,.15);
+  padding:.65rem 5%;text-align:center;font-size:.8rem;
+  position:fixed;top:0;left:0;right:0;z-index:499;
+}
+#source-banner.show{display:block}
+#source-banner b{color:var(--volt)}
+body.has-banner #nav{top:2.4rem}
+
+/* ═══════════════════════════════════════════
+   HERO
+═══════════════════════════════════════════ */
+#hero{
+  min-height:100vh;display:flex;align-items:center;
+  padding:10rem 5% 6rem;position:relative;overflow:hidden;
+}
+.hero-bg{
+  position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse 65% 55% at 65% 45%, rgba(198,255,0,.065) 0%, transparent 65%),
+    radial-gradient(ellipse 35% 40% at 10% 85%, rgba(0,212,255,.045) 0%, transparent 55%);
+}
+.hero-dots{
+  position:absolute;inset:0;pointer-events:none;
+  background-image:radial-gradient(circle, rgba(255,255,255,.04) 1px, transparent 1px);
+  background-size:38px 38px;
+  mask-image:radial-gradient(ellipse 75% 65% at 50% 50%, black 0%, transparent 80%);
+}
+.hero-orbit{
+  position:absolute;right:-5%;top:50%;transform:translateY(-50%);
+  width:min(550px,48vw);aspect-ratio:1;pointer-events:none;opacity:.18;
+}
+.hero-orbit::before,
+.hero-orbit::after{
+  content:'';position:absolute;border-radius:50%;border:1px solid var(--volt);
+  animation:spinOrbit 18s linear infinite;
+}
+.hero-orbit::before{inset:0}
+.hero-orbit::after{inset:15%;border-color:var(--cyan);animation-duration:12s;animation-direction:reverse}
+@keyframes spinOrbit{to{transform:rotate(360deg)}}
+
+.hero-content{max-width:760px;position:relative;z-index:2}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:.6rem;
+  background:rgba(198,255,0,.08);border:1px solid rgba(198,255,0,.2);
+  color:var(--volt);padding:.4rem 1.1rem;border-radius:99px;
+  font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  margin-bottom:2rem;
+  animation:fadeUp .6s ease both;
+}
+.hero-badge::before{content:'';width:7px;height:7px;background:var(--volt);border-radius:50%;box-shadow:0 0 8px var(--volt);animation:blink 2s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+
+.hero-h1{
+  font-family:var(--head);font-weight:800;
+  font-size:clamp(2.8rem,6.5vw,5.6rem);
+  line-height:1.0;letter-spacing:-.04em;
+  animation:fadeUp .6s .12s ease both;
+}
+.hero-h1 .line-green{
+  color:var(--volt);display:inline-block;position:relative;
+}
+.hero-h1 .line-green::after{
+  content:'';position:absolute;bottom:-4px;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--volt),transparent);border-radius:1px;
+}
+.hero-h1 .typewriter-wrap{overflow:hidden;white-space:nowrap;display:inline}
+#tw{color:var(--volt)}
+#cursor{display:inline-block;width:3px;height:.9em;background:var(--volt);margin-left:2px;vertical-align:text-bottom;animation:cursorBlink .8s step-end infinite}
+@keyframes cursorBlink{0%,100%{opacity:1}50%{opacity:0}}
+
+.hero-sub{
+  font-size:1.08rem;color:var(--muted2);max-width:540px;line-height:1.8;
+  margin:1.75rem 0 2.75rem;
+  animation:fadeUp .6s .26s ease both;
+}
+.hero-actions{display:flex;gap:1rem;flex-wrap:wrap;animation:fadeUp .6s .38s ease both}
+
+.hero-proof{
+  display:flex;align-items:center;gap:1.5rem;margin-top:3.5rem;
+  padding-top:2rem;border-top:1px solid var(--border);
+  animation:fadeUp .6s .5s ease both;flex-wrap:wrap;
+}
+.proof-avatars{display:flex}
+.proof-avatars span{
+  width:36px;height:36px;border-radius:50%;
+  border:2px solid var(--bg);margin-left:-10px;
+  background:linear-gradient(135deg,var(--volt),var(--cyan));
+  display:flex;align-items:center;justify-content:center;
+  font-size:.72rem;font-weight:800;color:#000;font-family:var(--head);
+}
+.proof-avatars span:first-child{margin-left:0}
+.proof-text{font-size:.875rem}
+.proof-text strong{color:var(--white);display:block;font-weight:700}
+.proof-text span{color:var(--muted2);font-size:.78rem}
+.hero-stats{display:flex;gap:2.5rem;flex-wrap:wrap}
+.stat{border-left:2px solid var(--border);padding-left:1.25rem}
+.stat-n{font-family:var(--head);font-size:1.8rem;font-weight:800;color:var(--volt);line-height:1}
+.stat-l{font-size:.75rem;color:var(--muted2);letter-spacing:.04em;margin-top:.2rem}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+
+/* ═══════════════════════════════════════════
+   TICKER / MARQUEE
+═══════════════════════════════════════════ */
+.ticker{padding:1.1rem 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);overflow:hidden;background:var(--bg2)}
+.ticker-track{display:flex;gap:3rem;white-space:nowrap;animation:tick 22s linear infinite}
+.ticker-track:hover{animation-play-state:paused}
+@keyframes tick{to{transform:translateX(-50%)}}
+.ticker-item{font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.ticker-item b{color:var(--volt);margin-right:.4rem}
+
+/* ═══════════════════════════════════════════
+   SECTION HEADERS
+═══════════════════════════════════════════ */
+.sec-head{margin-bottom:3.5rem}
+.sec-head-row{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1.5rem;margin-bottom:3.5rem}
+.sec-label{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--volt);margin-bottom:1rem}
+.sec-title{font-family:var(--head);font-size:clamp(1.9rem,3.8vw,2.9rem);font-weight:800;line-height:1.08;letter-spacing:-.03em;margin-bottom:1rem}
+.sec-sub{color:var(--muted2);line-height:1.75;max-width:500px}
+
+/* ═══════════════════════════════════════════
+   SERVICES
+═══════════════════════════════════════════ */
+#services{background:var(--bg2)}
+.svc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:1px;background:var(--border)}
+.svc-card{
+  background:var(--bg2);padding:2.25rem 2rem;
+  transition:background .25s;position:relative;overflow:hidden;cursor:default;
+}
+.svc-card::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;width:2px;
+  background:var(--volt);transform:scaleY(0);transform-origin:bottom;
+  transition:transform .35s ease;
+}
+.svc-card:hover{background:var(--card)}
+.svc-card:hover::before{transform:scaleY(1)}
+.svc-icon{
+  width:50px;height:50px;border-radius:12px;margin-bottom:1.5rem;
+  background:rgba(198,255,0,.08);border:1px solid rgba(198,255,0,.15);
+  display:flex;align-items:center;justify-content:center;font-size:1.3rem;
+}
+.svc-name{font-family:var(--head);font-size:1.1rem;font-weight:700;margin-bottom:.65rem}
+.svc-desc{font-size:.875rem;color:var(--muted2);line-height:1.7;margin-bottom:1.25rem}
+.svc-tags{display:flex;flex-wrap:wrap;gap:.45rem}
+.svc-tag{font-size:.68rem;background:rgba(255,255,255,.04);border:1px solid var(--border);padding:.22rem .65rem;border-radius:99px;color:var(--muted)}
+
+/* ═══════════════════════════════════════════
+   PORTFOLIO
+═══════════════════════════════════════════ */
+.port-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1.5rem}
+.port-card{border-radius:var(--r2);overflow:hidden;background:var(--card);border:1px solid var(--border);transition:transform .3s,box-shadow .3s,border-color .3s;cursor:pointer}
+.port-card:hover{transform:translateY(-6px);box-shadow:0 24px 70px rgba(0,0,0,.55);border-color:rgba(198,255,0,.25)}
+.port-img{height:230px;overflow:hidden;background:var(--surface);position:relative}
+.port-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.port-card:hover .port-img img{transform:scale(1.06)}
+.port-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(6,6,8,.8) 0%,transparent 50%);opacity:0;transition:opacity .3s}
+.port-card:hover .port-overlay{opacity:1}
+.port-live{position:absolute;top:1rem;right:1rem;background:var(--volt);color:#000;font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:.3rem .8rem;border-radius:99px;transform:translateY(-8px);opacity:0;transition:.3s}
+.port-card:hover .port-live{transform:translateY(0);opacity:1}
+.port-body{padding:1.5rem}
+.port-cats{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:.65rem}
+.port-cats span{font-size:.68rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--volt)}
+.port-title{font-family:var(--head);font-size:1.1rem;font-weight:700;margin-bottom:.5rem}
+.port-desc{font-size:.855rem;color:var(--muted2);line-height:1.65;margin-bottom:1rem}
+.port-results{display:flex;gap:1.5rem}
+.port-result .r-num{font-family:var(--head);font-size:1.3rem;font-weight:800;color:var(--volt);line-height:1}
+.port-result .r-lbl{font-size:.72rem;color:var(--muted2)}
+
+/* ═══════════════════════════════════════════
+   CALCULATOR (upgraded)
+═══════════════════════════════════════════ */
+#calculator{background:var(--bg)}
+.calc-shell{
+  max-width:900px;margin:0 auto;
+  background:var(--card);border:1px solid var(--border);border-radius:24px;overflow:hidden;
+}
+.calc-top{
+  background:linear-gradient(135deg, rgba(198,255,0,.09) 0%, rgba(0,212,255,.04) 100%);
+  border-bottom:1px solid var(--border);
+  padding:2.25rem 2.75rem;
+  display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:1.5rem;
+}
+.calc-top-left .ct-title{font-family:var(--head);font-size:1.6rem;font-weight:800;letter-spacing:-.025em;margin-bottom:.3rem}
+.calc-top-left .ct-sub{font-size:.875rem;color:var(--muted2)}
+.calc-price-box{text-align:right}
+.cpb-label{font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted2);margin-bottom:.3rem}
+.cpb-price{font-family:var(--head);font-size:2.4rem;font-weight:800;color:var(--volt);line-height:1;transition:transform .2s}
+.cpb-note{font-size:.72rem;color:var(--muted);margin-top:.25rem}
+.calc-body{padding:2.75rem}
+.calc-sec{margin-bottom:2.25rem}
+.calc-sec-label{font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:.9rem}
+.calc-options{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:.75rem}
+.co{
+  display:flex;align-items:flex-start;gap:.75rem;
+  padding:.95rem 1rem;border-radius:10px;
+  background:var(--surface);border:1.5px solid var(--border);
+  cursor:pointer;transition:border-color .2s,background .2s;user-select:none;
+}
+.co:hover{border-color:rgba(198,255,0,.3);background:rgba(198,255,0,.03)}
+.co.on{border-color:var(--volt);background:rgba(198,255,0,.07)}
+.co-check{
+  width:18px;height:18px;min-width:18px;border-radius:5px;
+  border:2px solid var(--border2);
+  display:flex;align-items:center;justify-content:center;
+  font-size:.7rem;margin-top:.05rem;transition:.15s;
+}
+.co.on .co-check{background:var(--volt);border-color:var(--volt);color:#000}
+.co-text .co-name{font-size:.875rem;font-weight:600;line-height:1.3}
+.co-text .co-price{font-size:.72rem;color:var(--muted2);margin-top:.15rem}
+.calc-range-wrap{padding:.25rem 0}
+input[type=range]{width:100%;-webkit-appearance:none;appearance:none;height:3px;background:var(--border2);border-radius:2px;outline:none;margin:.9rem 0}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:var(--volt);cursor:pointer;border:3px solid var(--bg);box-shadow:0 0 12px rgba(198,255,0,.4)}
+.range-row{display:flex;justify-content:space-between;font-size:.74rem;color:var(--muted)}
+.calc-footer{
+  border-top:1px solid var(--border);padding:1.5rem 2.75rem;
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;
+  background:rgba(0,0,0,.2);
+}
+.cf-breakdown{font-size:.8rem;color:var(--muted)}
+.cf-breakdown b{color:var(--muted2)}
+
+/* ═══════════════════════════════════════════
+   MULTI-STEP LEAD FORM (Phase 4 + 5)
+═══════════════════════════════════════════ */
+#leads{background:var(--bg2)}
+.form-funnel{
+  max-width:760px;margin:0 auto;
+  background:var(--card);border:1px solid var(--border);border-radius:24px;overflow:hidden;
+}
+.ff-progress{
+  height:3px;background:var(--border);position:relative;
+  transition:background .3s;
+}
+.ff-progress-fill{
+  position:absolute;left:0;top:0;bottom:0;background:var(--volt);
+  border-radius:0 2px 2px 0;transition:width .4s ease;
+}
+.ff-steps{display:flex;border-bottom:1px solid var(--border);background:rgba(0,0,0,.2)}
+.ff-step-tab{
+  flex:1;padding:.9rem;text-align:center;font-size:.72rem;font-weight:700;
+  letter-spacing:.06em;text-transform:uppercase;color:var(--muted);
+  transition:color .3s;position:relative;
+}
+.ff-step-tab.active{color:var(--volt)}
+.ff-step-tab.done{color:var(--muted2)}
+.ff-step-tab.done::after{content:'✓';margin-left:.35rem;color:var(--volt)}
+.ff-body{padding:2.5rem}
+.ff-pane{display:none}
+.ff-pane.on{display:block}
+.ff-title{font-family:var(--head);font-size:1.4rem;font-weight:800;margin-bottom:.35rem}
+.ff-sub{font-size:.875rem;color:var(--muted2);margin-bottom:2rem}
+.fg{margin-bottom:1.1rem}
+.fg label{display:block;font-size:.72rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted2);margin-bottom:.5rem}
+.fg input,.fg select,.fg textarea{
+  width:100%;background:var(--surface);border:1.5px solid var(--border);border-radius:10px;
+  padding:.85rem 1rem;color:var(--white);font-family:var(--body);font-size:.9rem;
+  outline:none;transition:border-color .2s;
+}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--volt)}
+.fg select{appearance:none;cursor:pointer}
+.fg select option{background:var(--card)}
+.fg textarea{resize:vertical;min-height:95px}
+.fg-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.pill-group{display:flex;flex-wrap:wrap;gap:.55rem}
+.pill{
+  padding:.45rem 1rem;border-radius:99px;font-size:.8rem;font-weight:600;
+  background:var(--surface);border:1.5px solid var(--border);
+  cursor:pointer;transition:.2s;color:var(--muted2);
+}
+.pill:hover{border-color:rgba(198,255,0,.4);color:var(--white)}
+.pill.on{background:rgba(198,255,0,.1);border-color:var(--volt);color:var(--volt)}
+.ff-actions{display:flex;justify-content:space-between;align-items:center;margin-top:1.75rem;flex-wrap:wrap;gap:1rem}
+.ff-back{background:none;border:none;color:var(--muted2);font-size:.875rem;cursor:pointer;font-family:var(--body);display:flex;align-items:center;gap:.3rem;transition:color .2s}
+.ff-back:hover{color:var(--white)}
+
+/* QUALIFICATION RESULT (Step 3 output) */
+.qual-result{
+  display:none;border-radius:14px;padding:1.75rem;margin-bottom:1.5rem;
+  background:rgba(198,255,0,.06);border:1px solid rgba(198,255,0,.2);
+}
+.qual-result.show{display:block}
+.qr-title{font-family:var(--head);font-size:1rem;font-weight:700;color:var(--volt);margin-bottom:.35rem}
+.qr-rec{font-size:.875rem;color:var(--muted2);line-height:1.7}
+
+/* SUCCESS STATE */
+.ff-success{display:none;text-align:center;padding:3.5rem 2rem}
+.ff-success.show{display:block}
+.fs-icon{font-size:3.5rem;margin-bottom:1rem}
+.fs-title{font-family:var(--head);font-size:1.6rem;font-weight:800;margin-bottom:.5rem}
+.fs-sub{color:var(--muted2);font-size:.9rem;line-height:1.75;margin-bottom:2rem}
+.fs-actions{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+
+/* ═══════════════════════════════════════════
+   PRICING + CONVERSION (Phase 6)
+═══════════════════════════════════════════ */
+#pricing{background:var(--bg)}
+.price-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(275px,1fr));gap:1.5rem}
+.price-card{
+  border-radius:var(--r2);padding:2.25rem 2rem;
+  background:var(--card);border:1px solid var(--border);
+  position:relative;transition:transform .3s,border-color .3s,box-shadow .3s;
+}
+.price-card:hover{transform:translateY(-5px);box-shadow:0 20px 55px rgba(0,0,0,.4)}
+.price-card.hot{
+  border-color:var(--volt);
+  background:linear-gradient(155deg,rgba(198,255,0,.07),var(--card));
+  box-shadow:var(--shadow);
+}
+.price-badge{
+  position:absolute;top:-1px;left:50%;transform:translateX(-50%);
+  background:var(--volt);color:#000;font-size:.68rem;font-weight:800;
+  letter-spacing:.1em;text-transform:uppercase;padding:.28rem .9rem;
+  border-radius:0 0 8px 8px;
+}
+.p-tier{font-family:var(--head);font-size:.8rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted2);margin-bottom:1rem}
+.p-amount{font-family:var(--head);font-size:2.6rem;font-weight:800;line-height:1;margin-bottom:.2rem}
+.p-amount sup{font-size:1rem;vertical-align:super;margin-right:.1rem;color:var(--muted2)}
+.p-cycle{font-size:.8rem;color:var(--muted2);margin-bottom:1.75rem;display:flex;align-items:center;gap:.4rem}
+.p-cycle .delivery{color:var(--volt);font-weight:600}
+.p-feats{list-style:none;margin-bottom:2rem}
+.p-feats li{font-size:.875rem;padding:.5rem 0;border-bottom:1px solid rgba(255,255,255,.04);display:flex;align-items:center;gap:.6rem;color:var(--muted2)}
+.p-feats li::before{content:'✓';color:var(--volt);font-weight:800;font-size:.75rem;flex-shrink:0}
+.p-feats li.no{opacity:.35}
+.p-feats li.no::before{content:'—';color:var(--muted)}
+.p-btn{width:100%;padding:.9rem;border-radius:99px;font-family:var(--head);font-weight:700;font-size:.9rem;cursor:pointer;border:none;transition:.2s;letter-spacing:.01em}
+.p-btn.solid{background:var(--volt);color:#000}
+.p-btn.solid:hover{box-shadow:var(--shadow);transform:scale(1.01)}
+.p-btn.outline{background:transparent;color:var(--white);border:1.5px solid var(--border2)}
+.p-btn.outline:hover{border-color:var(--volt);background:rgba(198,255,0,.05)}
+
+/* DEPOSIT CTA */
+.deposit-banner{
+  max-width:900px;margin:2.5rem auto 0;
+  background:linear-gradient(135deg,rgba(255,107,43,.1),rgba(198,255,0,.06));
+  border:1px solid rgba(255,107,43,.25);border-radius:var(--r2);
+  padding:2rem 2.5rem;
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1.5rem;
+}
+.db-left .db-title{font-family:var(--head);font-size:1.25rem;font-weight:800;margin-bottom:.35rem}
+.db-left .db-sub{font-size:.875rem;color:var(--muted2)}
+.db-left .db-sub b{color:var(--orange)}
+
+/* ═══════════════════════════════════════════
+   PROCESS
+═══════════════════════════════════════════ */
+#process{background:var(--bg2)}
+.proc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.5rem;counter-reset:proc}
+.proc-card{
+  counter-increment:proc;padding:2rem;border-radius:var(--r2);
+  background:var(--card);border:1px solid var(--border);position:relative;
+  transition:border-color .3s,transform .3s;
+}
+.proc-card:hover{border-color:rgba(198,255,0,.25);transform:translateY(-3px)}
+.proc-card::before{
+  content:counter(proc,decimal-leading-zero);
+  font-family:var(--head);font-size:3.5rem;font-weight:800;
+  color:rgba(198,255,0,.07);position:absolute;top:.75rem;right:1.25rem;line-height:1;
+}
+.proc-num{font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--volt);margin-bottom:.75rem}
+.proc-title{font-family:var(--head);font-size:1rem;font-weight:700;margin-bottom:.55rem}
+.proc-desc{font-size:.855rem;color:var(--muted2);line-height:1.7}
+
+/* ═══════════════════════════════════════════
+   CLIENT PORTAL (Phase 7)
+═══════════════════════════════════════════ */
+#portal{background:var(--bg)}
+.portal-wrap{display:grid;grid-template-columns:1fr 1.2fr;gap:4rem;align-items:center}
+.portal-preview{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--r2);overflow:hidden;
+  box-shadow:0 30px 80px rgba(0,0,0,.5);
+}
+.portal-bar{
+  background:var(--surface);border-bottom:1px solid var(--border);padding:.75rem 1rem;
+  display:flex;align-items:center;gap:.75rem;
+}
+.portal-bar .dots{display:flex;gap:.4rem}
+.portal-bar .dots span{width:10px;height:10px;border-radius:50%}
+.portal-bar .dots span:nth-child(1){background:#FF5F57}
+.portal-bar .dots span:nth-child(2){background:#FFBD2E}
+.portal-bar .dots span:nth-child(3){background:#27C93F}
+.portal-url{background:var(--card2);border-radius:6px;padding:.3rem .75rem;font-size:.72rem;color:var(--muted);flex:1;font-family:monospace}
+.portal-body{padding:1.5rem}
+.portal-client-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem}
+.portal-client-name{font-family:var(--head);font-size:.95rem;font-weight:700}
+.portal-status{font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:.25rem .7rem;border-radius:99px;background:rgba(198,255,0,.1);color:var(--volt);border:1px solid rgba(198,255,0,.2)}
+.portal-progress-label{font-size:.72rem;color:var(--muted2);margin-bottom:.5rem;display:flex;justify-content:space-between}
+.portal-bar-prog{height:6px;background:var(--border2);border-radius:3px;overflow:hidden;margin-bottom:1.25rem}
+.portal-bar-prog-fill{height:100%;background:linear-gradient(90deg,var(--volt),var(--cyan));border-radius:3px;animation:progFill 2s ease forwards}
+@keyframes progFill{from{width:0}to{width:68%}}
+.portal-milestones{display:flex;flex-direction:column;gap:.75rem}
+.pm{display:flex;align-items:center;gap:.75rem;padding:.7rem .9rem;border-radius:9px;background:var(--surface);font-size:.82rem}
+.pm-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.pm.done .pm-dot{background:var(--volt)}
+.pm.active .pm-dot{background:var(--cyan);box-shadow:0 0 8px var(--cyan)}
+.pm.pending .pm-dot{background:var(--border2)}
+.pm.done span{color:var(--muted2);text-decoration:line-through;opacity:.6}
+.pm.active span{color:var(--white);font-weight:600}
+.pm.pending span{color:var(--muted)}
+.portal-text .sec-title{margin-bottom:1rem}
+.portal-text p{color:var(--muted2);line-height:1.8;margin-bottom:1.5rem}
+.portal-features{display:flex;flex-direction:column;gap:.75rem;margin-bottom:2rem}
+.pf-item{display:flex;align-items:center;gap:.75rem;font-size:.875rem}
+.pf-item::before{content:'→';color:var(--volt);font-weight:700}
+
+/* ═══════════════════════════════════════════
+   MAINTENANCE / RETENTION (Phase 8)
+═══════════════════════════════════════════ */
+#maintenance{background:var(--bg2)}
+.maint-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem}
+.maint-card{
+  border-radius:var(--r2);padding:2rem;
+  background:var(--card);border:1px solid var(--border);
+  transition:transform .3s,border-color .3s;
+}
+.maint-card:hover{transform:translateY(-4px);border-color:rgba(198,255,0,.25)}
+.maint-card.hot{border-color:rgba(198,255,0,.3);background:rgba(198,255,0,.04)}
+.m-badge{display:inline-flex;align-items:center;gap:.4rem;font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--volt);margin-bottom:1.25rem}
+.m-badge::before{content:'●';font-size:.4rem;animation:blink 2s infinite}
+.m-name{font-family:var(--head);font-size:1rem;font-weight:700;margin-bottom:.35rem}
+.m-price{font-family:var(--head);font-size:1.9rem;font-weight:800;color:var(--volt);margin-bottom:.2rem}
+.m-price sup{font-size:.9rem;vertical-align:super}
+.m-price sub{font-size:.8rem;font-weight:400;color:var(--muted2)}
+.m-cycle{font-size:.78rem;color:var(--muted);margin-bottom:1.5rem}
+.m-feats{list-style:none;margin-bottom:1.75rem}
+.m-feats li{font-size:.855rem;padding:.45rem 0;border-bottom:1px solid rgba(255,255,255,.04);display:flex;align-items:center;gap:.55rem;color:var(--muted2)}
+.m-feats li::before{content:'✓';color:var(--volt);font-weight:800;font-size:.72rem}
+.m-btn{width:100%;padding:.8rem;border-radius:99px;font-family:var(--head);font-weight:700;font-size:.875rem;cursor:pointer;border:none;transition:.2s}
+.m-btn.solid{background:var(--volt);color:#000}
+.m-btn.solid:hover{box-shadow:var(--shadow)}
+.m-btn.ghost{background:transparent;color:var(--white);border:1.5px solid var(--border2)}
+.m-btn.ghost:hover{border-color:var(--volt);background:rgba(198,255,0,.05)}
+
+/* ═══════════════════════════════════════════
+   TESTIMONIALS
+═══════════════════════════════════════════ */
+#testimonials{background:var(--bg)}
+.testi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem}
+.testi{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--r2);
+  padding:2rem;transition:border-color .3s;
+}
+.testi:hover{border-color:rgba(198,255,0,.2)}
+.testi-stars{font-size:.85rem;letter-spacing:.06em;color:var(--volt);margin-bottom:1rem}
+.testi-quote{
+  font-size:.94rem;line-height:1.78;margin-bottom:1.5rem;
+  color:rgba(242,244,255,.82);font-style:italic;position:relative;
+}
+.testi-quote::before{content:'"';font-family:var(--head);font-size:4rem;color:rgba(198,255,0,.12);position:absolute;top:-1.25rem;left:-.5rem;line-height:1;font-style:normal}
+.testi-author{display:flex;align-items:center;gap:.9rem}
+.testi-av{
+  width:42px;height:42px;border-radius:50%;
+  background:linear-gradient(135deg,var(--volt),var(--cyan));
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--head);font-weight:800;font-size:.82rem;color:#000;flex-shrink:0;
+}
+.testi-name{font-weight:700;font-size:.9rem}
+.testi-role{font-size:.76rem;color:var(--muted2)}
+
+/* ═══════════════════════════════════════════
+   REFERRAL ENGINE (Phase 9)
+═══════════════════════════════════════════ */
+#referral{background:var(--bg2)}
+.ref-wrap{
+  max-width:820px;margin:0 auto;text-align:center;
+}
+.ref-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.25rem;margin:2.5rem 0}
+.ref-card{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--r2);
+  padding:1.75rem 1.5rem;text-align:left;transition:border-color .3s,transform .3s;
+}
+.ref-card:hover{border-color:rgba(198,255,0,.25);transform:translateY(-3px)}
+.ref-card .rc-num{font-family:var(--head);font-size:2rem;font-weight:800;color:var(--volt);margin-bottom:.35rem}
+.ref-card .rc-title{font-size:.875rem;font-weight:700;margin-bottom:.35rem}
+.ref-card .rc-desc{font-size:.8rem;color:var(--muted2);line-height:1.6}
+.ref-share{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--r2);
+  padding:2rem;margin-top:2rem;text-align:left;
+}
+.ref-share-title{font-family:var(--head);font-size:1rem;font-weight:700;margin-bottom:1rem}
+.ref-link-wrap{display:flex;gap:.75rem;align-items:center}
+.ref-link-input{
+  flex:1;background:var(--surface);border:1.5px solid var(--border);border-radius:10px;
+  padding:.75rem 1rem;color:var(--muted2);font-size:.85rem;font-family:monospace;outline:none;
+}
+.ref-copy{padding:.75rem 1.25rem;font-size:.82rem}
+
+/* ═══════════════════════════════════════════
+   BLOG
+═══════════════════════════════════════════ */
+#blog{background:var(--bg)}
+.blog-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem}
+.blog-card{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--r2);overflow:hidden;
+  transition:transform .3s,border-color .3s;cursor:pointer;
+}
+.blog-card:hover{transform:translateY(-4px);border-color:rgba(198,255,0,.2)}
+.blog-thumb{height:155px;display:flex;align-items:center;justify-content:center;font-size:2.5rem;position:relative;overflow:hidden}
+.blog-thumb-bg{position:absolute;inset:0;opacity:.15}
+.blog-body{padding:1.5rem}
+.blog-cat{font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--volt);margin-bottom:.55rem}
+.blog-title{font-family:var(--head);font-size:.98rem;font-weight:700;line-height:1.4;margin-bottom:.5rem}
+.blog-meta{font-size:.74rem;color:var(--muted)}
+
+/* ═══════════════════════════════════════════
+   BOOKING MODAL (Phase 6)
+═══════════════════════════════════════════ */
+.modal-overlay{
+  position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:800;
+  display:flex;align-items:center;justify-content:center;padding:1.5rem;
+  opacity:0;pointer-events:none;transition:opacity .3s;backdrop-filter:blur(8px);
+}
+.modal-overlay.open{opacity:1;pointer-events:all}
+.modal-box{
+  background:var(--card);border:1px solid var(--border);border-radius:24px;
+  max-width:520px;width:100%;padding:2.5rem;position:relative;
+  transform:translateY(20px);transition:transform .3s;
+}
+.modal-overlay.open .modal-box{transform:translateY(0)}
+.modal-close{
+  position:absolute;top:1.25rem;right:1.25rem;
+  background:var(--surface);border:1px solid var(--border);border-radius:8px;
+  width:32px;height:32px;display:flex;align-items:center;justify-content:center;
+  cursor:pointer;color:var(--muted2);font-size:.9rem;transition:.2s;
+}
+.modal-close:hover{border-color:var(--volt);color:var(--white)}
+.modal-title{font-family:var(--head);font-size:1.5rem;font-weight:800;margin-bottom:.35rem}
+.modal-sub{font-size:.875rem;color:var(--muted2);margin-bottom:2rem}
+.booking-options{display:grid;gap:1rem;margin-bottom:2rem}
+.bo{
+  display:flex;align-items:center;gap:1.1rem;padding:1.25rem;
+  border-radius:14px;background:var(--surface);border:1.5px solid var(--border);
+  cursor:pointer;transition:.2s;
+}
+.bo:hover{border-color:var(--volt);background:rgba(198,255,0,.04)}
+.bo-icon{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0}
+.bo-title{font-weight:700;font-size:.925rem;margin-bottom:.2rem}
+.bo-desc{font-size:.78rem;color:var(--muted2)}
+
+/* ═══════════════════════════════════════════
+   WHATSAPP & STICKY CTA
+═══════════════════════════════════════════ */
+.wa-float{
+  position:fixed;bottom:2rem;right:2rem;z-index:490;
+  width:56px;height:56px;border-radius:50%;background:#25D366;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 20px rgba(37,211,102,.4);
+  transition:transform .2s;cursor:pointer;
+}
+.wa-float:hover{transform:scale(1.1)}
+.wa-float svg{width:28px;height:28px;fill:#fff}
+.wa-ring{position:absolute;inset:-4px;border-radius:50%;border:2px solid #25D366;animation:waring 2.5s ease-out infinite}
+@keyframes waring{0%{opacity:.7;transform:scale(1)}100%{opacity:0;transform:scale(1.6)}}
+
+.sticky-bar{
+  position:fixed;bottom:0;left:0;right:0;z-index:488;
+  background:rgba(6,6,8,.95);border-top:1px solid var(--border);
+  backdrop-filter:blur(16px);
+  padding:.9rem 5%;display:flex;justify-content:space-between;align-items:center;gap:1rem;
+  transform:translateY(100%);transition:transform .4s ease;
+}
+.sticky-bar.up{transform:translateY(0)}
+.sb-text{font-size:.875rem;color:var(--muted2)}
+.sb-text b{color:var(--white)}
+.sb-actions{display:flex;gap:.75rem;flex-shrink:0}
+
+/* ═══════════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════════ */
+footer{background:var(--bg2);border-top:1px solid var(--border);padding:5rem 5% 2.5rem}
+.foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:3rem;margin-bottom:3.5rem}
+.foot-brand{font-family:var(--head);font-weight:800;font-size:1.3rem;letter-spacing:-.03em;margin-bottom:.9rem;display:block}
+.foot-brand em{color:var(--volt);font-style:normal}
+.foot-desc{font-size:.855rem;color:var(--muted2);line-height:1.75;max-width:260px}
+.foot-col h4{font-family:var(--head);font-size:.8rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:1.25rem}
+.foot-col ul{list-style:none}
+.foot-col ul li{margin-bottom:.65rem}
+.foot-col ul li a{font-size:.855rem;color:var(--muted2);transition:color .2s}
+.foot-col ul li a:hover{color:var(--volt)}
+.foot-bottom{
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;
+  padding-top:2rem;border-top:1px solid var(--border);font-size:.78rem;color:var(--muted);
+}
+.foot-bottom b{color:var(--volt)}
+
+/* ═══════════════════════════════════════════
+   REVEAL ANIMATIONS
+═══════════════════════════════════════════ */
+.r{opacity:0;transform:translateY(24px);transition:opacity .65s ease,transform .65s ease}
+.r.v{opacity:1;transform:translateY(0)}
+.r.d1{transition-delay:.1s}.r.d2{transition-delay:.2s}.r.d3{transition-delay:.3s}.r.d4{transition-delay:.4s}
+
+/* ═══════════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════════ */
+@media(max-width:1024px){
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .portal-wrap{grid-template-columns:1fr}
+}
+@media(max-width:768px){
+  section{padding:5rem 5%}
+  nav .nav-links,.nav-actions .btn:not(.btn-sm){display:none}
+  .ham{display:flex}
+  .hero-stats{gap:1.5rem}
+  .fg-row{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr}
+  .sticky-bar .sb-text{display:none}
+  .deposit-banner{flex-direction:column}
+  .calc-top{flex-direction:column}
+  .calc-body,.calc-footer{padding:1.5rem}
+  .grid-2{grid-template-columns:1fr}
+}
+@media(max-width:520px){
+  .hero-actions{flex-direction:column}
+  .hero-actions .btn{width:100%;justify-content:center}
+  .ff-actions{flex-direction:column}
+  .ff-actions .btn{width:100%;justify-content:center}
+}
+</style>
+</head>
+<body>
+
+<div id="progress-bar"></div>
+
+<!-- SOURCE BANNER (UTM-aware, shown via JS) -->
+<div id="source-banner">
+  <span id="source-text">👋 Welcome! <b>Special offer</b> for visitors from Instagram — mention <b>"IG2025"</b> for 15% off your first project.</span>
+</div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#hero" class="nav-logo">Stack<em>Tech</em></a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#portfolio">Work</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#calculator">Calculator</a></li>
+    <li><a href="#portal">Client Portal</a></li>
+    <li><a href="#maintenance">Plans</a></li>
+    <li><a href="#contact-lead">Contact</a></li>
+  </ul>
+  <div class="nav-actions">
+    <a href="https://wa.me/254795451238" class="btn btn-ghost btn-sm" target="_blank">WhatsApp</a>
+    <button class="btn btn-volt btn-sm" onclick="openBooking()">Book Free Call →</button>
+    <div class="ham" id="hamBtn" onclick="openMob()"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mob" id="mobMenu">
+  <button class="mob-x" onclick="closeMob()">✕</button>
+  <a href="#services" onclick="closeMob()">Services</a>
+  <a href="#portfolio" onclick="closeMob()">Work</a>
+  <a href="#pricing" onclick="closeMob()">Pricing</a>
+  <a href="#calculator" onclick="closeMob()">Calculator</a>
+  <a href="#portal" onclick="closeMob()">Client Portal</a>
+  <a href="#maintenance" onclick="closeMob()">Plans</a>
+  <a href="#contact-lead" onclick="closeMob()">Contact</a>
+</div>
+
+<!-- ══════════════════════════════════════════
+     PHASE 2: HERO — LANDING EXPERIENCE
+══════════════════════════════════════════ -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-dots"></div>
+  <div class="hero-orbit"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Open for projects — Mombasa & Remote 🇰🇪</div>
+    <h1 class="hero-h1">
+      We build websites that turn<br>
+      visitors into <span class="line-green"><span id="tw">paying customers</span><span id="cursor"></span></span>
+    </h1>
+    <p class="hero-sub">StackTech engineers complete digital growth systems — not just websites. From lead capture to payment to client dashboards, we build the full machine.</p>
+    <div class="hero-actions">
+      <button class="btn btn-volt btn-lg" onclick="document.getElementById('contact-lead').scrollIntoView({behavior:'smooth'})">Start Your Project →</button>
+      <a href="#calculator" class="btn btn-ghost btn-lg">Get Instant Quote 💰</a>
+    </div>
+    <div class="hero-proof">
+      <div class="proof-avatars">
+        <span>JN</span><span>DM</span><span>PO</span><span>SM</span><span>+</span>
+      </div>
+      <div class="proof-text">
+        <strong>10+ happy clients across Kenya</strong>
+        <span>⭐ 98% satisfaction · 72h average first delivery</span>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><div class="stat-n" data-count="10" data-suffix="+">0</div><div class="stat-l">Projects</div></div>
+        <div class="stat"><div class="stat-n" data-count="98" data-suffix="%">0</div><div class="stat-l">Satisfaction</div></div>
+        <div class="stat"><div class="stat-n" data-count="3" data-suffix="×">0</div><div class="stat-l">Avg. Lead Growth</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-track">
+    <span class="ticker-item"><b>✦</b>Web Development</span>
+    <span class="ticker-item"><b>✦</b>UI/UX Design</span>
+    <span class="ticker-item"><b>✦</b>E-commerce + M-Pesa</span>
+    <span class="ticker-item"><b>✦</b>Church Websites</span>
+    <span class="ticker-item"><b>✦</b>SEO Optimization</span>
+    <span class="ticker-item"><b>✦</b>Web Applications</span>
+    <span class="ticker-item"><b>✦</b>Client Portals</span>
+    <span class="ticker-item"><b>✦</b>Digital Strategy</span>
+    <span class="ticker-item"><b>✦</b>Web Development</span>
+    <span class="ticker-item"><b>✦</b>UI/UX Design</span>
+    <span class="ticker-item"><b>✦</b>E-commerce + M-Pesa</span>
+    <span class="ticker-item"><b>✦</b>Church Websites</span>
+    <span class="ticker-item"><b>✦</b>SEO Optimization</span>
+    <span class="ticker-item"><b>✦</b>Web Applications</span>
+    <span class="ticker-item"><b>✦</b>Client Portals</span>
+    <span class="ticker-item"><b>✦</b>Digital Strategy</span>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     PHASE 3: ENGAGEMENT — SERVICES
+══════════════════════════════════════════ -->
+<section id="services">
+  <div class="sec-head-row r">
+    <div>
+      <span class="sec-label">What We Build</span>
+      <h2 class="sec-title">Every Service Engineered<br>to Generate Revenue</h2>
+    </div>
+    <p class="sec-sub r d1">We don't build websites for looks. We build them to work — to capture leads, convert visitors, and grow your business on autopilot.</p>
+  </div>
+  <div class="svc-grid r">
+    <div class="svc-card">
+      <div class="svc-icon">🌐</div>
+      <div class="svc-name">Web Development</div>
+      <div class="svc-desc">Custom, performance-engineered websites and web apps. Every pixel optimised for speed, SEO, and conversion rate.</div>
+      <div class="svc-tags"><span class="svc-tag">React / Next.js</span><span class="svc-tag">Node.js</span><span class="svc-tag">Mobile-first</span><span class="svc-tag">CMS</span></div>
+    </div>
+    <div class="svc-card">
+      <div class="svc-icon">🎨</div>
+      <div class="svc-name">UI/UX Design</div>
+      <div class="svc-desc">User psychology-driven design. We research how your customers think and design interfaces that guide them to take action.</div>
+      <div class="svc-tags"><span class="svc-tag">Figma</span><span class="svc-tag">Wireframing</span><span class="svc-tag">Prototyping</span><span class="svc-tag">Testing</span></div>
+    </div>
+    <div class="svc-card">
+      <div class="svc-icon">🛒</div>
+      <div class="svc-name">E-commerce Solutions</div>
+      <div class="svc-desc">Online stores built to sell. M-Pesa integration, inventory management, automated invoicing, and abandoned cart recovery.</div>
+      <div class="svc-tags"><span class="svc-tag">M-Pesa</span><span class="svc-tag">Paystack</span><span class="svc-tag">Inventory</span><span class="svc-tag">Analytics</span></div>
+    </div>
+    <div class="svc-card">
+      <div class="svc-icon">⛪</div>
+      <div class="svc-name">Church & NGO Platforms</div>
+      <div class="svc-desc">Complete digital homes for churches and nonprofits — sermon libraries, online giving, event management, and live streams.</div>
+      <div class="svc-tags"><span class="svc-tag">Online Giving</span><span class="svc-tag">Events</span><span class="svc-tag">Sermons</span><span class="svc-tag">Live Stream</span></div>
+    </div>
+    <div class="svc-card">
+      <div class="svc-icon">📈</div>
+      <div class="svc-name">SEO & Growth Strategy</div>
+      <div class="svc-desc">Data-driven strategy to rank your Kenyan business on the first page of Google and keep traffic growing month after month.</div>
+      <div class="svc-tags"><span class="svc-tag">On-Page SEO</span><span class="svc-tag">Technical SEO</span><span class="svc-tag">Content</span><span class="svc-tag">Analytics</span></div>
+    </div>
+    <div class="svc-card">
+      <div class="svc-icon">⚙️</div>
+      <div class="svc-name">Web Applications</div>
+      <div class="svc-desc">Custom dashboards, booking systems, CRMs, and client portals that put your entire business operation on autopilot.</div>
+      <div class="svc-tags"><span class="svc-tag">Dashboards</span><span class="svc-tag">Booking</span><span class="svc-tag">Automation</span><span class="svc-tag">Supabase</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     PHASE 3: PORTFOLIO WITH RESULTS
+══════════════════════════════════════════ -->
+<section id="portfolio" style="background:var(--bg)">
+  <div class="sec-head-row r">
+    <div>
+      <span class="sec-label">Proven Results</span>
+      <h2 class="sec-title">Work That Moved<br>The Numbers</h2>
+    </div>
+    <button class="btn btn-ghost r d1" onclick="document.getElementById('contact-lead').scrollIntoView({behavior:'smooth'})">Start Your Project →</button>
+  </div>
+  <div class="port-grid">
+    <div class="port-card r">
+      <div class="port-img">
+        <img src="https://ayrtonsenna-coder.github.io/StackTechsolutions/images/Greenify-mockup.png" alt="Greenify"/>
+        <div class="port-overlay"></div>
+        <div class="port-live">View Project ↗</div>
+      </div>
+      <div class="port-body">
+        <div class="port-cats"><span>E-commerce</span><span>· UI/UX Design</span><span>· M-Pesa</span></div>
+        <div class="port-title">Greenify — Nairobi's Plant Paradise</div>
+        <div class="port-desc">Full e-commerce platform with 3D product visualization, M-Pesa checkout, inventory management, and customer accounts.</div>
+        <div class="port-results">
+          <div class="port-result"><div class="r-num">80+</div><div class="r-lbl">Weekly orders</div></div>
+          <div class="port-result"><div class="r-num">+40%</div><div class="r-lbl">Conversion rate</div></div>
+          <div class="port-result"><div class="r-num">2.1×</div><div class="r-lbl">Revenue growth</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="port-card r d1">
+      <div class="port-img">
+        <img src="https://ayrtonsenna-coder.github.io/StackTechsolutions/images/autosphere.png" alt="Autosphere"/>
+        <div class="port-overlay"></div>
+        <div class="port-live">View Project ↗</div>
+      </div>
+      <div class="port-body">
+        <div class="port-cats"><span>Web App</span><span>· Booking System</span><span>· AR Experience</span></div>
+        <div class="port-title">Autosphere — Smart Car Showroom</div>
+        <div class="port-desc">AR virtual car customization, real-time inventory, online test-drive booking, and a CRM-integrated lead pipeline.</div>
+        <div class="port-results">
+          <div class="port-result"><div class="r-num">3×</div><div class="r-lbl">More test drives</div></div>
+          <div class="port-result"><div class="r-num">60%</div><div class="r-lbl">Faster close time</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="port-card r d2">
+      <div class="port-img">
+        <img src="https://ayrtonsenna-coder.github.io/StackTechsolutions/images/FGC-mockup.png" alt="Fountain Gate"/>
+        <div class="port-overlay"></div>
+        <div class="port-live">View Project ↗</div>
+      </div>
+      <div class="port-body">
+        <div class="port-cats"><span>Church Platform</span><span>· Giving Portal</span><span>· Events</span></div>
+        <div class="port-title">Fountain Gate Church</div>
+        <div class="port-desc">Full church platform with online giving, sermon archive, live stream integration, event calendar, and member portal.</div>
+        <div class="port-results">
+          <div class="port-result"><div class="r-num">500+</div><div class="r-lbl">Active members</div></div>
+          <div class="port-result"><div class="r-num">+150%</div><div class="r-lbl">Online donations</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     PHASE 3: COST CALCULATOR
+══════════════════════════════════════════ -->
+<section id="calculator" style="background:var(--bg2)">
+  <div class="sec-head r" style="text-align:center;margin-bottom:2.5rem">
+    <span class="sec-label">Instant Estimate</span>
+    <h2 class="sec-title">Website Cost Calculator</h2>
+    <p class="sec-sub" style="margin:0 auto">Build your project spec and see your live price estimate — zero sales calls, zero pressure.</p>
+  </div>
+  <div class="calc-shell r">
+    <div class="calc-top">
+      <div class="calc-top-left">
+        <div class="ct-title">Configure Your Project</div>
+        <div class="ct-sub">Select features — your estimate updates in real time ⚡</div>
+      </div>
+      <div class="calc-price-box">
+        <div class="cpb-label">Your Estimate</div>
+        <div class="cpb-price" id="calcPrice">KES 15,000</div>
+        <div class="cpb-note">Starting price · Final quote after brief</div>
+      </div>
+    </div>
+    <div class="calc-body">
+      <div class="calc-sec">
+        <div class="calc-sec-label">📦 Project Type (choose one)</div>
+        <div class="calc-options">
+          <div class="co on" data-group="type" data-val="15000" onclick="pickType(this)">
+            <div class="co-check">✓</div>
+            <div class="co-text"><div class="co-name">Informational Site</div><div class="co-price">from KES 15,000</div></div>
+          </div>
+          <div class="co" data-group="type" data-val="35000" onclick="pickType(this)">
+            <div class="co-check"></div>
+            <div class="co-text"><div class="co-name">E-commerce Store</div><div class="co-price">from KES 35,000</div></div>
+          </div>
+          <div class="co" data-group="type" data-val="25000" onclick="pickType(this)">
+            <div class="co-check"></div>
+            <div class="co-text"><div class="co-name">Church / NGO Site</div><div class="co-price">from KES 25,000</div></div>
+          </div>
+          <div class="co" data-group="type" data-val="80000" onclick="pickType(this)">
+            <div class="co-check"></div>
+            <div class="co-text"><div class="co-name">Web Application</div><div class="co-price">from KES 80,000</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="calc-sec">
+        <div class="calc-sec-label">⚡ Add-On Features (select all you need)</div>
+        <div class="calc-options" id="calcAddons">
+          <div class="co" data-price="8000" onclick="toggleAddon(this)"><div class="co-check"></div><div class="co-text"><div class="co-name">Blog / CMS</div><div class="co-price">+ KES 8,000</div></div></div>
+          <div class="co" data-price="12000" onclick="toggleAddon(this)"><div class="co-check"></div><div class="co-text"><div class="co-name">M-Pesa Payment</div><div class="co-price">+ KES 12,000</div></div></div>
+          <div class="co" data-price="10000" onclick="toggleAddon(this)"><div class="co-check"></div><div class="co-text"><div class="co-name">Booking System</div><div class="co-price">+ KES 10,000</div></div></div>
+          <div class="co" data-price="7000" onclick="toggleAddon(this)"><div class="co-check"></div><div class="co-text"><div class="co-name">SEO Package</div><div class="co-price">+ KES 7,000</div></div></div>
+          <div class="co" data-price="15000" onclick="toggleAddon(this)"><div class="co-check"></div><div class="co-text"><div class="co-name">Admin Dashboard</div><div class="co-price">+ KES 15,000</div></div></div>
+          <div class="co" data-price="9000" onclick="toggleAddon(this)"><div class="co-check"></div><div class="co-text"><div class="co-name">User Auth / Login</div><div class="co-price">+ KES 9,000</div></div></div>
+          <div class="co" data-price="5000" onclick="toggleAddon(this)"><div class="co-check"></div><div class="co-text"><div class="co-name">Live Chat Widget</div><div class="co-price">+ KES 5,000</div></div></div>
+          <div class="co" data-price="6000" onclick="toggleAddon(this)"><div class="co-check"></div><div class="co-text"><div class="co-name">Social Media Feed</div><div class="co-price">+ KES 6,000</div></div></div>
+        </div>
+      </div>
+      <div class="calc-sec">
+        <div class="calc-sec-label">📅 Timeline</div>
+        <div class="calc-range-wrap">
+          <input type="range" min="0" max="2" step="1" value="1" oninput="setTL(this.value)"/>
+          <div class="range-row">
+            <span>⚡ Rush delivery (+30%)</span>
+            <span>Standard (2 weeks)</span>
+            <span>Flexible schedule (−10%)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="calc-footer">
+      <div class="cf-breakdown">
+        Base: <b id="cfBase">KES 15,000</b> &nbsp;+&nbsp;
+        Add-ons: <b id="cfAddons">KES 0</b> &nbsp;·&nbsp;
+        Timeline: <b id="cfTL">Standard</b>
+      </div>
+      <button class="btn btn-volt" onclick="calcToForm()">Get This Quote Free →</button>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     PHASE 4+5: LEAD CAPTURE + QUALIFICATION
+══════════════════════════════════════════ -->
+<section id="contact-lead">
+  <div class="sec-head r" style="text-align:center;margin-bottom:2.5rem">
+    <span class="sec-label">Phase 4 — Lead Capture</span>
+    <h2 class="sec-title">Tell Us About Your Project</h2>
+    <p class="sec-sub" style="margin:0 auto">3 quick steps. We'll qualify your project and send a <b style="color:var(--volt)">personalised proposal within 2 hours</b>.</p>
+  </div>
+
+  <div class="form-funnel r">
+    <div class="ff-progress"><div class="ff-progress-fill" id="ffProg" style="width:33%"></div></div>
+    <div class="ff-steps">
+      <div class="ff-step-tab active" id="tab1">Step 1 — You</div>
+      <div class="ff-step-tab" id="tab2">Step 2 — Project</div>
+      <div class="ff-step-tab" id="tab3">Step 3 — Goals</div>
+    </div>
+
+    <!-- STEP 1 -->
+    <div class="ff-body">
+      <div class="ff-pane on" id="pane1">
+        <div class="ff-title">👋 Let's start with you</div>
+        <div class="ff-sub">Basic details so we can reach out with a tailored proposal.</div>
+        <div class="fg-row">
+          <div class="fg"><label>Full Name *</label><input type="text" id="f_name" placeholder="John Kamau"/></div>
+          <div class="fg"><label>Business Name</label><input type="text" id="f_biz" placeholder="Kamau Enterprises"/></div>
+        </div>
+        <div class="fg-row">
+          <div class="fg"><label>Email Address *</label><input type="email" id="f_email" placeholder="john@gmail.com"/></div>
+          <div class="fg"><label>WhatsApp Number *</label><input type="tel" id="f_phone" placeholder="+254 7xx xxx xxx"/></div>
+        </div>
+        <div class="fg"><label>How Did You Find Us?</label>
+          <div class="pill-group">
+            <button class="pill" onclick="pillSel(this,'source')">Instagram</button>
+            <button class="pill" onclick="pillSel(this,'source')">WhatsApp</button>
+            <button class="pill" onclick="pillSel(this,'source')">Google</button>
+            <button class="pill" onclick="pillSel(this,'source')">Referral</button>
+            <button class="pill" onclick="pillSel(this,'source')">Other</button>
+          </div>
+        </div>
+        <div class="ff-actions">
+          <span style="font-size:.78rem;color:var(--muted)">🔒 Your info is private. Never shared.</span>
+          <button class="btn btn-volt" onclick="goStep(2)">Continue — Step 2 →</button>
+        </div>
+      </div>
+
+      <!-- STEP 2 -->
+      <div class="ff-pane" id="pane2">
+        <div class="ff-title">🛠 Tell us about your project</div>
+        <div class="ff-sub">The more detail you share, the better we can tailor our proposal.</div>
+        <div class="fg">
+          <label>Project Type *</label>
+          <div class="pill-group">
+            <button class="pill" onclick="pillSel(this,'projType')">New Website</button>
+            <button class="pill" onclick="pillSel(this,'projType')">Redesign</button>
+            <button class="pill" onclick="pillSel(this,'projType')">E-commerce</button>
+            <button class="pill" onclick="pillSel(this,'projType')">Web App</button>
+            <button class="pill" onclick="pillSel(this,'projType')">Church Site</button>
+            <button class="pill" onclick="pillSel(this,'projType')">Maintenance</button>
+          </div>
+        </div>
+        <div class="fg-row">
+          <div class="fg"><label>Budget Range (KES) *</label>
+            <select id="f_budget">
+              <option value="">— Select range —</option>
+              <option>Under 20,000</option>
+              <option>20,000 – 50,000</option>
+              <option>50,000 – 100,000</option>
+              <option>100,000 – 300,000</option>
+              <option>300,000+</option>
+            </select>
+          </div>
+          <div class="fg"><label>Desired Timeline</label>
+            <select id="f_timeline">
+              <option value="">— When do you need it? —</option>
+              <option>ASAP (rush)</option>
+              <option>Within 2 weeks</option>
+              <option>Within a month</option>
+              <option>Flexible</option>
+            </select>
+          </div>
+        </div>
+        <div class="fg"><label>Do you have an existing website?</label>
+          <div class="pill-group">
+            <button class="pill" onclick="pillSel(this,'hasWeb')">Yes — URL: <span id="urlSpan" style="color:var(--volt)">add below</span></button>
+            <button class="pill" onclick="pillSel(this,'hasWeb')">No, starting fresh</button>
+          </div>
+        </div>
+        <div class="fg"><label>Current Website URL (if any)</label><input type="text" id="f_url" placeholder="www.yourbusiness.co.ke"/></div>
+        <div class="ff-actions">
+          <button class="ff-back" onclick="goStep(1)">← Back</button>
+          <button class="btn btn-volt" onclick="goStep(3)">Continue — Step 3 →</button>
+        </div>
+      </div>
+
+      <!-- STEP 3 -->
+      <div class="ff-pane" id="pane3">
+        <div class="ff-title">🎯 What are your goals?</div>
+        <div class="ff-sub">This is how we qualify the right package for you.</div>
+
+        <!-- AUTO-QUALIFICATION BOX -->
+        <div class="qual-result" id="qualBox">
+          <div class="qr-title">🤖 Based on your answers, we recommend:</div>
+          <div class="qr-rec" id="qualRec">Filling out this step will show your personalised recommendation.</div>
+        </div>
+
+        <div class="fg"><label>Primary Business Goal *</label>
+          <div class="pill-group">
+            <button class="pill" onclick="pillSel(this,'goal');qualify()">Get more leads</button>
+            <button class="pill" onclick="pillSel(this,'goal');qualify()">Sell products online</button>
+            <button class="pill" onclick="pillSel(this,'goal');qualify()">Build credibility</button>
+            <button class="pill" onclick="pillSel(this,'goal');qualify()">Automate operations</button>
+            <button class="pill" onclick="pillSel(this,'goal');qualify()">Attract new members</button>
+            <button class="pill" onclick="pillSel(this,'goal');qualify()">Grow community</button>
+          </div>
+        </div>
+        <div class="fg"><label>Features You Definitely Need</label>
+          <div class="pill-group">
+            <button class="pill" onclick="pillSel(this,'features')">M-Pesa / Payment</button>
+            <button class="pill" onclick="pillSel(this,'features')">Blog / CMS</button>
+            <button class="pill" onclick="pillSel(this,'features')">Booking system</button>
+            <button class="pill" onclick="pillSel(this,'features')">User login</button>
+            <button class="pill" onclick="pillSel(this,'features')">WhatsApp chat</button>
+            <button class="pill" onclick="pillSel(this,'features')">SEO setup</button>
+          </div>
+        </div>
+        <div class="fg"><label>Describe Your Project (free text)</label>
+          <textarea id="f_desc" placeholder="Tell us what your business does, who your customers are, and what the website needs to achieve. Any websites you love as reference?"></textarea>
+        </div>
+        <div class="ff-actions">
+          <button class="ff-back" onclick="goStep(2)">← Back</button>
+          <button class="btn btn-volt btn-lg" onclick="submitLead()">Send My Brief — Get Proposal in 2hrs →</button>
+        </div>
+      </div>
+
+      <!-- SUCCESS -->
+      <div class="ff-success" id="ffSuccess">
+        <div class="fs-icon">🚀</div>
+        <div class="fs-title">Brief Received!</div>
+        <div class="fs-sub">
+          We've got your project brief and our team is already reviewing it.<br>
+          Expect a <b style="color:var(--volt)">personalised proposal</b> in your email or WhatsApp within 2 hours.<br><br>
+          While you wait, book your free consultation 👇
+        </div>
+        <div class="fs-actions">
+          <button class="btn btn-volt" onclick="openBooking()">📅 Book Free Strategy Call</button>
+          <a href="https://wa.me/254795451238?text=Hi!%20I%20just%20submitted%20my%20project%20brief%20on%20your%20website." class="btn btn-ghost" target="_blank">💬 WhatsApp Us</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     PHASE 6: CONVERSION — PRICING
+══════════════════════════════════════════ -->
+<section id="pricing">
+  <div class="sec-head r">
+    <span class="sec-label">Phase 6 — Conversion</span>
+    <h2 class="sec-title">Transparent Packages.<br>No Hidden Fees.</h2>
+    <p class="sec-sub">Every package is built around one goal: generating real return on your investment. Payment plans available on all packages.</p>
+  </div>
+  <div class="price-grid">
+    <div class="price-card r">
+      <div class="p-tier">Starter</div>
+      <div class="p-amount"><sup>KES</sup>15K</div>
+      <div class="p-cycle">One-time &nbsp;·&nbsp; <span class="delivery">Delivered in 5–7 days</span></div>
+      <ul class="p-feats">
+        <li>Up to 5-page website</li>
+        <li>Mobile-responsive design</li>
+        <li>Contact form</li>
+        <li>Google Analytics setup</li>
+        <li>Basic SEO</li>
+        <li>1 revision round</li>
+        <li class="no">E-commerce / Payments</li>
+        <li class="no">Custom Web App</li>
+      </ul>
+      <button class="p-btn outline" onclick="preloadForm('Starter Package — KES 15,000')">Get Started</button>
+    </div>
+    <div class="price-card hot r d1">
+      <div class="price-badge">MOST POPULAR</div>
+      <div class="p-tier">Growth</div>
+      <div class="p-amount"><sup>KES</sup>45K</div>
+      <div class="p-cycle">One-time &nbsp;·&nbsp; <span class="delivery">Delivered in 10–14 days</span></div>
+      <ul class="p-feats">
+        <li>Up to 15-page website</li>
+        <li>Custom UI/UX Design</li>
+        <li>E-commerce + M-Pesa</li>
+        <li>Blog / CMS system</li>
+        <li>Advanced SEO</li>
+        <li>WhatsApp integration</li>
+        <li>Lead capture system</li>
+        <li>3 revision rounds</li>
+      </ul>
+      <button class="p-btn solid" onclick="preloadForm('Growth Package — KES 45,000')">Start Growing →</button>
+    </div>
+    <div class="price-card r d2">
+      <div class="p-tier">Platform</div>
+      <div class="p-amount"><sup>KES</sup>120K</div>
+      <div class="p-cycle">One-time + optional monthly retainer</div>
+      <ul class="p-feats">
+        <li>Full custom web application</li>
+        <li>User auth & client dashboards</li>
+        <li>Database + backend (Supabase)</li>
+        <li>M-Pesa / Paystack integration</li>
+        <li>Booking / scheduling system</li>
+        <li>Admin panel</li>
+        <li>Unlimited revisions</li>
+        <li>6 months priority support</li>
+      </ul>
+      <button class="p-btn outline" onclick="preloadForm('Platform Package — KES 120,000')">Build Your Platform</button>
+    </div>
+  </div>
+
+  <!-- DEPOSIT BANNER -->
+  <div class="deposit-banner r">
+    <div class="db-left">
+      <div class="db-title">🔥 Start with just a small deposit</div>
+      <div class="db-sub">Remove all hesitation — begin your project today with a deposit of only <b>KES 2,000 – 5,000</b>. Balance paid on delivery.</div>
+    </div>
+    <div style="display:flex;gap:.75rem;flex-wrap:wrap">
+      <button class="btn btn-orange" onclick="openBooking()">📅 Book Free Consultation</button>
+      <a href="https://wa.me/254795451238?text=Hi%20StackTech!%20I%27d%20like%20to%20start%20a%20project%20with%20a%20deposit." class="btn btn-ghost" target="_blank">💬 Pay Deposit via WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="sec-head r">
+    <span class="sec-label">How It Works</span>
+    <h2 class="sec-title">From Brief to Live<br>in 4 Steps</h2>
+  </div>
+  <div class="proc-grid">
+    <div class="proc-card r">
+      <div class="proc-num">01 · Discovery</div>
+      <div class="proc-title">30-Min Free Strategy Call</div>
+      <div class="proc-desc">We deep-dive into your business goals, audience, and competitive landscape. You leave with a clear roadmap — even if you don't hire us.</div>
+    </div>
+    <div class="proc-card r d1">
+      <div class="proc-num">02 · Design</div>
+      <div class="proc-title">Prototype Before We Build</div>
+      <div class="proc-desc">You see every screen before a line of code is written. Full Figma prototype, your feedback, your approval.</div>
+    </div>
+    <div class="proc-card r d2">
+      <div class="proc-num">03 · Build & Test</div>
+      <div class="proc-title">Engineered for Performance</div>
+      <div class="proc-desc">Clean, maintainable code. Tested on all devices and browsers. Lighthouse score 90+. SEO-ready from day one.</div>
+    </div>
+    <div class="proc-card r d3">
+      <div class="proc-num">04 · Launch & Grow</div>
+      <div class="proc-title">Deployed + Briefed</div>
+      <div class="proc-desc">We go live together. You get a video walkthrough, admin training, and a post-launch checklist. Then the growth begins.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     PHASE 7: CLIENT PORTAL
+══════════════════════════════════════════ -->
+<section id="portal" style="background:var(--bg)">
+  <div class="portal-wrap">
+    <div class="portal-text">
+      <span class="sec-label r">Phase 7 — Delivery Experience</span>
+      <h2 class="sec-title r d1">Your Own Client Portal</h2>
+      <p class="r d2">No more chasing updates on WhatsApp. Every client gets a private dashboard to track their project in real time.</p>
+      <div class="portal-features r d2">
+        <div class="pf-item">Real-time project progress & milestones</div>
+        <div class="pf-item">File sharing (designs, assets, deliverables)</div>
+        <div class="pf-item">Direct messaging thread with your team</div>
+        <div class="pf-item">Invoice & payment tracking</div>
+        <div class="pf-item">Post-launch training videos</div>
+      </div>
+      <button class="btn btn-volt r d3" onclick="openPortalLogin()">🔐 Access Client Portal →</button>
+    </div>
+    <div class="portal-preview r d2">
+      <div class="portal-bar">
+        <div class="dots"><span></span><span></span><span></span></div>
+        <div class="portal-url">portal.stacktech.co.ke</div>
+      </div>
+      <div class="portal-body">
+        <div class="portal-client-head">
+          <div class="portal-client-name">Greenify E-commerce Rebuild</div>
+          <div class="portal-status">🟢 In Progress</div>
+        </div>
+        <div class="portal-progress-label"><span>Overall Progress</span><span>68%</span></div>
+        <div class="portal-bar-prog"><div class="portal-bar-prog-fill"></div></div>
+        <div class="portal-milestones">
+          <div class="pm done"><div class="pm-dot"></div><span>Discovery & Strategy Call</span></div>
+          <div class="pm done"><div class="pm-dot"></div><span>Wireframes Approved</span></div>
+          <div class="pm done"><div class="pm-dot"></div><span>Design Prototype Complete</span></div>
+          <div class="pm active"><div class="pm-dot"></div><span>Development Phase — Week 2</span></div>
+          <div class="pm pending"><div class="pm-dot"></div><span>QA Testing & Revisions</span></div>
+          <div class="pm pending"><div class="pm-dot"></div><span>Launch & Handover</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     PHASE 8: RETENTION — MAINTENANCE PLANS
+══════════════════════════════════════════ -->
+<section id="maintenance">
+  <div class="sec-head r">
+    <span class="sec-label">Phase 8 — Retention</span>
+    <h2 class="sec-title">Keep Growing After Launch</h2>
+    <p class="sec-sub">A website without maintenance is a car without fuel. Our monthly plans keep your site fast, secure, updated, and converting.</p>
+  </div>
+  <div class="maint-grid">
+    <div class="maint-card r">
+      <div class="m-badge">Monthly</div>
+      <div class="m-name">Basic Care</div>
+      <div class="m-price"><sup>KES </sup>3,000<sub>/month</sub></div>
+      <div class="m-cycle">Cancel anytime · No commitment</div>
+      <ul class="m-feats">
+        <li>Monthly security updates</li>
+        <li>Weekly backups</li>
+        <li>Uptime monitoring</li>
+        <li>1 content update/month</li>
+        <li>Email support</li>
+      </ul>
+      <button class="m-btn ghost" onclick="preloadForm('Basic Care Plan — KES 3,000/month')">Get Started</button>
+    </div>
+    <div class="maint-card hot r d1">
+      <div class="m-badge">Most Value</div>
+      <div class="m-name">Growth Care</div>
+      <div class="m-price"><sup>KES </sup>6,500<sub>/month</sub></div>
+      <div class="m-cycle">Cancel anytime · Priority support</div>
+      <ul class="m-feats">
+        <li>Everything in Basic</li>
+        <li>Up to 5 content updates/month</li>
+        <li>SEO monitoring + monthly report</li>
+        <li>Performance optimisation</li>
+        <li>WhatsApp priority support</li>
+        <li>Quarterly strategy review</li>
+      </ul>
+      <button class="m-btn solid" onclick="preloadForm('Growth Care Plan — KES 6,500/month')">Start Growing →</button>
+    </div>
+    <div class="maint-card r d2">
+      <div class="m-badge">Enterprise</div>
+      <div class="m-name">Full Management</div>
+      <div class="m-price"><sup>KES </sup>12,000<sub>/month</sub></div>
+      <div class="m-cycle">Dedicated account manager</div>
+      <ul class="m-feats">
+        <li>Everything in Growth</li>
+        <li>Unlimited content updates</li>
+        <li>Monthly landing page builds</li>
+        <li>Ad campaign management</li>
+        <li>Weekly analytics reports</li>
+        <li>24/7 emergency support</li>
+      </ul>
+      <button class="m-btn ghost" onclick="preloadForm('Full Management Plan — KES 12,000/month')">Learn More</button>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials" style="background:var(--bg)">
+  <div class="sec-head r">
+    <span class="sec-label">Client Results</span>
+    <h2 class="sec-title">Real Clients, Real Numbers</h2>
+  </div>
+  <div class="testi-grid">
+    <div class="testi r">
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-quote">StackTech didn't just build us a website — they built us a sales machine. Our plant shop went from zero online sales to 80+ orders weekly. The M-Pesa checkout just works flawlessly.</div>
+      <div class="testi-author">
+        <div class="testi-av">JN</div>
+        <div><div class="testi-name">Jane Njoroge</div><div class="testi-role">Founder, Greenify Nairobi</div></div>
+      </div>
+    </div>
+    <div class="testi r d1">
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-quote">The booking system and virtual showroom they built became our biggest competitive advantage. Clients can explore cars from home and book a test drive instantly. Incredible work in under 3 weeks.</div>
+      <div class="testi-author">
+        <div class="testi-av">DM</div>
+        <div><div class="testi-name">David Mwangi</div><div class="testi-role">CEO, Autosphere Kenya</div></div>
+      </div>
+    </div>
+    <div class="testi r d2">
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-quote">Since launching our new platform, our congregation has grown from 200 to over 500 active members. Online giving increased by 150%. We couldn't believe what a website could do for a church.</div>
+      <div class="testi-author">
+        <div class="testi-av">PO</div>
+        <div><div class="testi-name">Pastor Peter Otieno</div><div class="testi-role">Lead Pastor, Fountain Gate Church</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     PHASE 9: REFERRAL ENGINE
+══════════════════════════════════════════ -->
+<section id="referral" style="background:var(--bg2)">
+  <div class="ref-wrap">
+    <div class="r">
+      <span class="sec-label">Phase 9 — Referral Engine</span>
+      <h2 class="sec-title">Earn by Referring Clients</h2>
+      <p class="sec-sub" style="margin:0 auto">Every person you refer who becomes a client earns you a reward. Share your link and start earning — it's that simple.</p>
+    </div>
+    <div class="ref-cards">
+      <div class="ref-card r">
+        <div class="rc-num">10%</div>
+        <div class="rc-title">Cash Referral</div>
+        <div class="rc-desc">Earn 10% of every project value when someone you refer signs a contract.</div>
+      </div>
+      <div class="ref-card r d1">
+        <div class="rc-num">Free</div>
+        <div class="rc-title">Maintenance Month</div>
+        <div class="rc-desc">Refer 2 clients and get 1 month of Growth Care plan completely free.</div>
+      </div>
+      <div class="ref-card r d2">
+        <div class="rc-num">VIP</div>
+        <div class="rc-title">Partner Status</div>
+        <div class="rc-desc">Refer 5+ clients and become an official StackTech Partner with recurring commissions.</div>
+      </div>
+    </div>
+    <div class="ref-share r">
+      <div class="ref-share-title">🔗 Your Referral Link</div>
+      <div class="ref-link-wrap">
+        <input type="text" class="ref-link-input" id="refLink" value="https://stacktech.co.ke?ref=YOUR_CODE" readonly/>
+        <button class="btn btn-volt btn-sm ref-copy" onclick="copyRef()">Copy Link</button>
+        <a href="https://wa.me/?text=I%20use%20StackTech%20for%20all%20my%20web%20projects.%20Get%20a%20professional%20website%20for%20your%20business%3A%20https%3A%2F%2Fayrtonsenna-coder.github.io%2FStackTechsolutions%2F" class="btn btn-ghost btn-sm" target="_blank">Share on WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BLOG / SEO CONTENT -->
+<section id="blog" style="background:var(--bg)">
+  <div class="sec-head-row r">
+    <div>
+      <span class="sec-label">Knowledge Base</span>
+      <h2 class="sec-title">Guides That Drive Growth</h2>
+    </div>
+    <button class="btn btn-ghost r d1" onclick="document.getElementById('contact-lead').scrollIntoView({behavior:'smooth'})">All Articles →</button>
+  </div>
+  <div class="blog-grid">
+    <div class="blog-card r">
+      <div class="blog-thumb" style="background:linear-gradient(135deg,#0d1f0d,#1a3a10)">
+        <div class="blog-thumb-bg" style="background:radial-gradient(circle at 50% 50%, #C6FF00 0%, transparent 70%)"></div>
+        💰
+      </div>
+      <div class="blog-body">
+        <div class="blog-cat">Business Guide</div>
+        <div class="blog-title">How Much Does a Website Cost in Kenya? (2025 Complete Guide)</div>
+        <div class="blog-meta">8 min read · April 2025</div>
+      </div>
+    </div>
+    <div class="blog-card r d1">
+      <div class="blog-thumb" style="background:linear-gradient(135deg,#10101f,#1a1a3a)">
+        <div class="blog-thumb-bg" style="background:radial-gradient(circle at 50% 50%, #00D4FF 0%, transparent 70%)"></div>
+        ⛪
+      </div>
+      <div class="blog-body">
+        <div class="blog-cat">Case Study</div>
+        <div class="blog-title">5 Features Every Church Website Needs in Kenya in 2025</div>
+        <div class="blog-meta">6 min read · March 2025</div>
+      </div>
+    </div>
+    <div class="blog-card r d2">
+      <div class="blog-thumb" style="background:linear-gradient(135deg,#1a0f10,#3a1a1a)">
+        <div class="blog-thumb-bg" style="background:radial-gradient(circle at 50% 50%, #FF6B2B 0%, transparent 70%)"></div>
+        📈
+      </div>
+      <div class="blog-body">
+        <div class="blog-cat">SEO Tips</div>
+        <div class="blog-title">How to Rank #1 on Google for Your Mombasa Business</div>
+        <div class="blog-meta">10 min read · March 2025</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-grid">
+    <div>
+      <span class="foot-brand">Stack<em>Tech</em></span>
+      <p class="foot-desc">Mombasa's leading digital studio. We engineer websites, apps, and platforms that generate leads, automate operations, and grow revenue — not just look good.</p>
+    </div>
+    <div class="foot-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#services">Web Development</a></li>
+        <li><a href="#services">UI/UX Design</a></li>
+        <li><a href="#services">E-commerce</a></li>
+        <li><a href="#services">Church Websites</a></li>
+        <li><a href="#services">Web Applications</a></li>
+        <li><a href="#maintenance">Maintenance Plans</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#portfolio">Our Work</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#process">How It Works</a></li>
+        <li><a href="#portal">Client Portal</a></li>
+        <li><a href="#referral">Referral Program</a></li>
+        <li><a href="#blog">Blog</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="https://wa.me/254795451238">+254 795 451 238</a></li>
+        <li><a href="mailto:ayrtonadie@gmail.com">ayrtonadie@gmail.com</a></li>
+        <li><a>Beach Rd, Mombasa 🇰🇪</a></li>
+        <li><a href="https://wa.me/254795451238" target="_blank">WhatsApp →</a></li>
+        <li><a href="#contact-lead">Start a Project →</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <span>© 2025 <b>StackTech</b>. All Rights Reserved. Built with 🔥 in Mombasa.</span>
+    <span>Designed & engineered to <b>convert</b></span>
+  </div>
+</footer>
+
+<!-- ══════════════════════════════════════════
+     BOOKING MODAL (Phase 6)
+══════════════════════════════════════════ -->
+<div class="modal-overlay" id="bookingModal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeBooking()">✕</button>
+    <div class="modal-title">📅 Book Your Free Strategy Call</div>
+    <div class="modal-sub">30 minutes. No sales pitch. Just a clear plan for your project.</div>
+    <div class="booking-options">
+      <a href="https://wa.me/254795451238?text=Hi!%20I%27d%20like%20to%20book%20a%20free%20strategy%20call%20for%20my%20web%20project." target="_blank" class="bo">
+        <div class="bo-icon" style="background:rgba(37,211,102,.15)">💬</div>
+        <div>
+          <div class="bo-title">Book via WhatsApp</div>
+          <div class="bo-desc">Send a message — we'll schedule a time within 1 hour</div>
+        </div>
+      </a>
+      <a href="mailto:ayrtonadie@gmail.com?subject=Free%20Strategy%20Call%20Request&body=Hi%20StackTech,%20I%27d%20like%20to%20book%20a%20free%20strategy%20call.%20My%20preferred%20time%20is..." class="bo">
+        <div class="bo-icon" style="background:rgba(198,255,0,.15)">📧</div>
+        <div>
+          <div class="bo-title">Book via Email</div>
+          <div class="bo-desc">Send your preferred date & time, we'll confirm immediately</div>
+        </div>
+      </a>
+      <div class="bo" onclick="document.getElementById('contact-lead').scrollIntoView({behavior:'smooth'});closeBooking()">
+        <div class="bo-icon" style="background:rgba(0,212,255,.15)">📋</div>
+        <div>
+          <div class="bo-title">Fill Project Brief First</div>
+          <div class="bo-desc">Share your goals and we'll come prepared with a full proposal</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CLIENT PORTAL LOGIN MODAL -->
+<div class="modal-overlay" id="portalModal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closePortal()">✕</button>
+    <div class="modal-title">🔐 Client Portal Login</div>
+    <div class="modal-sub">Access your project dashboard, files, and messages.</div>
+    <div class="fg"><label>Email Address</label><input type="email" placeholder="you@email.com" id="portal_email"/></div>
+    <div class="fg"><label>Password</label><input type="password" placeholder="••••••••" id="portal_pw"/></div>
+    <button class="btn btn-volt" style="width:100%;justify-content:center;margin-top:1rem" onclick="portalLogin()">Sign In to Portal →</button>
+    <div style="text-align:center;margin-top:1.5rem;font-size:.8rem;color:var(--muted)">
+      No account yet? <a onclick="closePortal();document.getElementById('contact-lead').scrollIntoView({behavior:'smooth'})" style="color:var(--volt);cursor:pointer">Start a project first →</a>
+    </div>
+  </div>
+</div>
+
+<!-- WHATSAPP FLOAT -->
+<a href="https://wa.me/254795451238?text=Hi%20StackTech!%20I%27m%20interested%20in%20starting%20a%20web%20project." class="wa-float" target="_blank" rel="noopener" title="Chat on WhatsApp">
+  <div class="wa-ring"></div>
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+</a>
+
+<!-- STICKY BOTTOM BAR -->
+<div class="sticky-bar" id="stickyBar">
+  <div class="sb-text"><b>Ready to start?</b> Get a free project brief reviewed in under 2 hours.</div>
+  <div class="sb-actions">
+    <button class="btn btn-ghost btn-sm" onclick="openBooking()">Book Free Call</button>
+    <button class="btn btn-volt btn-sm" onclick="document.getElementById('contact-lead').scrollIntoView({behavior:'smooth'})">Start Project →</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     JAVASCRIPT
+══════════════════════════════════════════ -->
+<script>
+/* ─── EMAILJS INIT ─────────────────────────────────
+   To enable real email delivery:
+   1. Sign up at emailjs.com
+   2. Replace YOUR_PUBLIC_KEY, YOUR_SERVICE_ID, YOUR_TEMPLATE_ID below
+   ─────────────────────────────────────────────── */
+try { emailjs.init('YOUR_PUBLIC_KEY'); } catch(e){}
+
+/* ─── UTM / SOURCE DETECTION ──────────────────── */
+(function(){
+  const p = new URLSearchParams(location.search);
+  const src = p.get('utm_source') || p.get('ref') || document.referrer;
+  const banner = document.getElementById('source-banner');
+  const txt = document.getElementById('source-text');
+  if(!src) return;
+  const s = src.toLowerCase();
+  let msg = '';
+  if(s.includes('instagram') || s.includes('ig')) msg = '👋 Welcome from Instagram! Mention <b>"IG2025"</b> for 15% off your first project.';
+  else if(s.includes('whatsapp') || s.includes('wa')) msg = '👋 Welcome! Mentioned via WhatsApp — you qualify for a <b>free strategy session</b> this week.';
+  else if(s.includes('google')) msg = '👋 Found us on Google! <b>Book a free 30-min call</b> and get a custom roadmap for your project.';
+  else if(s.includes('referral') || p.get('ref')) msg = '👋 Welcome, referred visitor! You get <b>10% off</b> your first project — mention this when you reach out.';
+  if(msg){ txt.innerHTML = msg; banner.classList.add('show'); document.body.classList.add('has-banner'); }
+})();
+
+/* ─── SCROLL BEHAVIOURS ───────────────────────── */
+const nav = document.getElementById('nav');
+const prog = document.getElementById('progress-bar');
+const sticky = document.getElementById('stickyBar');
+let lastY = 0;
+window.addEventListener('scroll', () => {
+  const y = window.scrollY;
+  const h = document.body.scrollHeight - window.innerHeight;
+  prog.style.width = (y / h * 100) + '%';
+  nav.classList.toggle('solid', y > 50);
+  sticky.classList.toggle('up', y > 700);
+  // Active nav link
+  document.querySelectorAll('section[id]').forEach(sec => {
+    const top = sec.offsetTop - 100;
+    const bot = top + sec.offsetHeight;
+    const link = document.querySelector(`.nav-links a[href="#${sec.id}"]`);
+    if(link){ link.classList.toggle('active', y >= top && y < bot); }
+  });
+  lastY = y;
+});
+
+/* ─── TYPEWRITER ─────────────────────────────── */
+const words = ['paying customers','loyal brand fans','revenue streams','booked appointments','qualified leads'];
+let wi = 0, ci = 0, deleting = false;
+const tw = document.getElementById('tw');
+function type(){
+  const word = words[wi];
+  if(!deleting){
+    tw.textContent = word.slice(0, ++ci);
+    if(ci === word.length){ deleting = true; setTimeout(type, 2200); return; }
+  } else {
+    tw.textContent = word.slice(0, --ci);
+    if(ci === 0){ deleting = false; wi = (wi+1) % words.length; }
+  }
+  setTimeout(type, deleting ? 55 : 80);
+}
+setTimeout(type, 1200);
+
+/* ─── COUNTER ANIMATION ──────────────────────── */
+function countUp(el){
+  const target = parseInt(el.dataset.count);
+  const suffix = el.dataset.suffix || '';
+  let n = 0;
+  const step = target / 35;
+  const t = setInterval(() => {
+    n = Math.min(n + step, target);
+    el.textContent = Math.floor(n) + suffix;
+    if(n >= target) clearInterval(t);
+  }, 35);
+}
+const statObs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting){ countUp(e.target); statObs.unobserve(e.target); } });
+}, {threshold:.5});
+document.querySelectorAll('[data-count]').forEach(el => statObs.observe(el));
+
+/* ─── REVEAL ON SCROLL ───────────────────────── */
+const revObs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('v'); revObs.unobserve(e.target); } });
+}, {threshold:.1});
+document.querySelectorAll('.r').forEach(el => revObs.observe(el));
+
+/* ─── MOBILE MENU ────────────────────────────── */
+function openMob(){ document.getElementById('mobMenu').classList.add('on'); }
+function closeMob(){ document.getElementById('mobMenu').classList.remove('on'); }
+
+/* ─── MODALS ─────────────────────────────────── */
+function openBooking(){ document.getElementById('bookingModal').classList.add('open'); }
+function closeBooking(){ document.getElementById('bookingModal').classList.remove('open'); }
+function openPortalLogin(){ document.getElementById('portalModal').classList.add('open'); }
+function closePortal(){ document.getElementById('portalModal').classList.remove('open'); }
+document.querySelectorAll('.modal-overlay').forEach(m => {
+  m.addEventListener('click', e => { if(e.target === m) m.classList.remove('open'); });
+});
+function portalLogin(){
+  const email = document.getElementById('portal_email').value;
+  if(!email){ alert('Please enter your email.'); return; }
+  alert('📩 Portal access has been sent to ' + email + '\n\nIf you are an active client, check your inbox within 5 minutes.');
+  closePortal();
+}
+
+/* ─── CALCULATOR ─────────────────────────────── */
+let cBase = 15000, cAddons = 0, cTL = 1;
+const tlM = [1.3, 1, 0.9];
+const tlN = ['Rush (+30%)', 'Standard', 'Flexible (−10%)'];
+function fmt(n){ return 'KES ' + n.toLocaleString('en-KE'); }
+function recalc(){
+  const total = Math.round((cBase + cAddons) * tlM[cTL]);
+  const el = document.getElementById('calcPrice');
+  el.textContent = fmt(total);
+  el.style.transform = 'scale(1.07)';
+  setTimeout(() => el.style.transform = '', 200);
+  document.getElementById('cfBase').textContent = fmt(cBase);
+  document.getElementById('cfAddons').textContent = fmt(cAddons);
+  document.getElementById('cfTL').textContent = tlN[cTL];
+}
+function pickType(el){
+  document.querySelectorAll('[data-group="type"]').forEach(x => { x.classList.remove('on'); x.querySelector('.co-check').textContent = ''; });
+  el.classList.add('on'); el.querySelector('.co-check').textContent = '✓';
+  cBase = parseInt(el.dataset.val); recalc();
+}
+function toggleAddon(el){
+  el.classList.toggle('on');
+  el.querySelector('.co-check').textContent = el.classList.contains('on') ? '✓' : '';
+  cAddons = 0;
+  document.querySelectorAll('#calcAddons .on').forEach(x => cAddons += parseInt(x.dataset.price || 0));
+  recalc();
+}
+function setTL(v){ cTL = parseInt(v); recalc(); }
+function calcToForm(){
+  const total = Math.round((cBase + cAddons) * tlM[cTL]);
+  document.getElementById('f_desc').value = 'Calculator Estimate: ' + fmt(total) + '\n\nPlease provide a detailed proposal for this project configuration.';
+  document.getElementById('contact-lead').scrollIntoView({behavior:'smooth'});
+}
+
+/* ─── MULTI-STEP FORM ────────────────────────── */
+let currentStep = 1;
+function goStep(n){
+  if(n > 1 && currentStep === 1){
+    if(!document.getElementById('f_name').value.trim()){ alert('Please enter your name.'); return; }
+    if(!document.getElementById('f_email').value.trim()){ alert('Please enter your email.'); return; }
+    if(!document.getElementById('f_phone').value.trim()){ alert('Please enter your WhatsApp number.'); return; }
+  }
+  if(n > 2 && currentStep === 2){
+    if(!document.getElementById('f_budget').value){ alert('Please select a budget range.'); return; }
+  }
+  [1,2,3].forEach(i => {
+    const p = document.getElementById('pane'+i); if(p) p.classList.remove('on');
+    const t = document.getElementById('tab'+i); if(t) t.classList.remove('active','done');
+  });
+  document.getElementById('pane'+n).classList.add('on');
+  document.getElementById('tab'+n).classList.add('active');
+  for(let i = 1; i < n; i++) document.getElementById('tab'+i).classList.add('done');
+  document.getElementById('ffProg').style.width = (n / 3 * 100) + '%';
+  currentStep = n;
+  document.getElementById('contact-lead').scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+function pillSel(btn, group){
+  document.querySelectorAll(`[onclick*="'${group}'"]`).forEach(b => b.classList.remove('on'));
+  btn.classList.add('on');
+}
+
+function qualify(){
+  const budget = document.getElementById('f_budget').value;
+  const goalBtn = document.querySelector('[onclick*="\'goal\'"].on');
+  const goal = goalBtn ? goalBtn.textContent.trim() : '';
+  const projBtn = document.querySelector('[onclick*="\'projType\'"].on');
+  const proj = projBtn ? projBtn.textContent.trim() : '';
+  let rec = '', pkg = '';
+  if(budget.includes('20,000') || budget.includes('Under')) {
+    pkg = 'Starter Package (KES 15,000)'; rec = `Based on your budget and goals, we recommend the <strong style="color:var(--volt)">Starter Package</strong>. This gives you a professional website that builds credibility and starts generating leads right away.`;
+  } else if(budget.includes('50,000') || budget.includes('100,000')) {
+    pkg = 'Growth Package (KES 45,000)'; rec = `Your budget and goal (<em>${goal || proj}</em>) are a perfect fit for the <strong style="color:var(--volt)">Growth Package</strong>. This includes e-commerce, lead capture, SEO, and everything you need to actively generate revenue online.`;
+  } else if(budget.includes('100,000') || budget.includes('300,000') || budget.includes('300,000+')) {
+    pkg = 'Platform Package (KES 120,000)'; rec = `For your goals and budget, the <strong style="color:var(--volt)">Platform Package</strong> is the right fit. This builds a full digital business system — automating your operations, managing clients, and handling payments end-to-end.`;
+  } else {
+    rec = 'Select your budget range in Step 2 to see your personalised recommendation.';
+  }
+  document.getElementById('qualRec').innerHTML = rec;
+  document.getElementById('qualBox').classList.add('show');
+  document.getElementById('f_desc').value = pkg ? `Interested in: ${pkg}\nGoal: ${goal}\n\n` : document.getElementById('f_desc').value;
+}
+
+async function submitLead(){
+  const name = document.getElementById('f_name').value.trim();
+  const email = document.getElementById('f_email').value.trim();
+  const phone = document.getElementById('f_phone').value.trim();
+  const biz = document.getElementById('f_biz').value.trim();
+  const budget = document.getElementById('f_budget').value;
+  const timeline = document.getElementById('f_timeline').value;
+  const desc = document.getElementById('f_desc').value.trim();
+  const url = document.getElementById('f_url').value.trim();
+  if(!name||!email||!phone){ alert('Please fill in your name, email, and WhatsApp number.'); goStep(1); return; }
+  const btn = event.target;
+  btn.textContent = 'Sending…'; btn.disabled = true;
+  // Try EmailJS (configure your keys)
+  try {
+    await emailjs.send('YOUR_SERVICE_ID','YOUR_TEMPLATE_ID',{
+      from_name: name,
+      from_email: email,
+      phone: phone,
+      business: biz,
+      budget: budget,
+      timeline: timeline,
+      description: desc,
+      website: url,
+      to_email: 'ayrtonadie@gmail.com'
+    });
+  } catch(err) {
+    console.warn('EmailJS not configured:', err.text || err);
+    // Fallback: open WhatsApp with brief
+    const wa = `Hi StackTech! I submitted a project brief:\n\n👤 Name: ${name}\n📧 Email: ${email}\n💼 Business: ${biz||'Not specified'}\n💰 Budget: ${budget}\n⏰ Timeline: ${timeline}\n🔗 Current site: ${url||'None'}\n\n📝 Project Details:\n${desc}`;
+    window.open('https://wa.me/254795451238?text=' + encodeURIComponent(wa), '_blank');
+  }
+  document.querySelectorAll('.ff-pane,.ff-steps,.ff-progress').forEach(el => { el.style.display='none'; });
+  document.getElementById('ffSuccess').classList.add('show');
+  document.getElementById('ffSuccess').style.display = 'block';
+}
+
+/* ─── PRICING PRELOAD FORM ───────────────────── */
+function preloadForm(pkg){
+  document.getElementById('f_desc').value = `Interested in: ${pkg}\n\nPlease send me a detailed proposal.`;
+  document.getElementById('contact-lead').scrollIntoView({behavior:'smooth'});
+}
+
+/* ─── REFERRAL COPY LINK ─────────────────────── */
+function copyRef(){
+  const input = document.getElementById('refLink');
+  navigator.clipboard.writeText(input.value).then(() => {
+    const btn = document.querySelector('.ref-copy');
+    btn.textContent = '✓ Copied!';
+    setTimeout(() => btn.textContent = 'Copy Link', 2000);
+  });
+}
+</script>
+</body>
+</html>
